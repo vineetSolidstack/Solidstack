@@ -9,9 +9,18 @@ export const site = {
   email: "hello@solidstack.tech",
 
   /** Demo line for the AI receptionist, E.164 format, e.g. "+15551234567". */
-  phoneE164: "",
+  phoneE164: process.env.NEXT_PUBLIC_PHONE_E164 ?? "",
   /** The same number as people should read it, e.g. "(555) 123-4567". */
-  phoneDisplay: "",
+  phoneDisplay: process.env.NEXT_PUBLIC_PHONE_DISPLAY ?? "",
+
+  /**
+   * Retell voice demo. The PUBLIC key only (domain-locked in the Retell
+   * dashboard). Never put a Retell API key in a NEXT_PUBLIC_ variable.
+   */
+  retellKey: process.env.NEXT_PUBLIC_RETELL_KEY ?? "",
+  retellAgentId: process.env.NEXT_PUBLIC_RETELL_AGENT_ID ?? "",
+  /** Optional: reCAPTCHA v3 site key, if reCAPTCHA is switched on for the Retell key. */
+  recaptchaSiteKey: process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? "",
 
   linkedinUrl: "",
   instagramUrl: "",
@@ -20,13 +29,10 @@ export const site = {
   calendlyUrl:
     "https://calendly.com/vineet-mechatronicker/30min?hide_gdpr_banner=1&hide_landing_page_details=1&hide_event_type_details=1",
 
-  /** Show the marked [PLACEHOLDER] block where customer proof will go. */
-  showProofPlaceholder: true,
-
   title: "SolidStack — Never miss a booking again",
   description:
     "A website and an AI receptionist for salons, med spas, dentists, auto shops, HVAC and plumbers. Answers calls 24/7, texts back missed calls and books appointments. Live in 7 days.",
-} as const;
+};
 
 export const businessTypes = [
   { value: "salon", label: "Salon or barbershop" },

@@ -8,7 +8,7 @@ export function Logo() {
     <span className="flex items-center gap-2.5">
       <span
         aria-hidden="true"
-        className="flex h-8 w-8 items-center justify-center rounded-[10px] shadow-[0_4px_14px_-4px_rgba(109,94,248,0.7)]"
+        className="flex h-8 w-8 items-center justify-center rounded-[10px] shadow-[0_4px_14px_-4px_var(--glow)]"
         style={{
           backgroundImage:
             "linear-gradient(150deg, var(--accent-lo), var(--accent) 55%, var(--accent-hi))",

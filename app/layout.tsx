@@ -52,7 +52,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Enables scroll-reveal styles only when JS runs, so content never hides without it. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
+            __html:
+              "document.documentElement.classList.add('js');try{var t=localStorage.getItem('ss-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}",
           }}
         />
         <a

@@ -143,8 +143,7 @@ export function LeadForm() {
 
       {/* Honeypot: hidden from people, tempting for bots. */}
       <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
-        <label htmlFor="website">Leave this field empty</label>
-        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-label="Leave this field empty" />
       </div>
 
       <fieldset className="flex flex-col gap-4">

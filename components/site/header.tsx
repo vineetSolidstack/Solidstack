@@ -4,6 +4,7 @@ import * as React from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AUDIT_CTA, Logo } from "@/components/site/primitives";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -63,6 +64,11 @@ export function Header() {
         </ul>
 
         <div className="flex items-center gap-2">
+          {site.phoneE164 ? (
+            <a href={`tel:${site.phoneE164}`} className="hidden min-h-11 items-center px-2 text-[0.875rem] font-medium text-ink-2 hover:text-ink min-[1100px]:flex">
+              {site.phoneDisplay || site.phoneE164}
+            </a>
+          ) : null}
           <Button asChild size="sm" className="hidden min-[560px]:inline-flex">
             <a href="#audit">{AUDIT_CTA}</a>
           </Button>

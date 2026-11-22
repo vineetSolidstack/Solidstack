@@ -92,7 +92,7 @@ body {
 
 .ambient-bloom {
   filter: blur(20px);
-  background: radial-gradient(circle at 50% 0, #6d5ef833 0%, #0000 72%);
+  background: radial-gradient(circle at 50% 0, color-mix(in srgb, var(--accent) 20%, transparent) 0%, #0000 72%);
 }
 
 .ambient-grid {
@@ -119,7 +119,7 @@ body {
   transform: translateY(-2px);
   box-shadow:
     inset 0 1px #ffffff47,
-    0 14px 40px -6px #6d5ef8bf;
+    0 14px 40px -6px color-mix(in srgb, var(--accent) 75%, transparent);
 }
 
 .card-lit {
@@ -393,7 +393,7 @@ body {
   position: absolute;
   inset: 0;
   border-radius: var(--radius-card);
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), #8f84ff30, transparent 65%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--accent-lo) 19%, transparent), transparent 65%);
   opacity: 0;
   transition: opacity 0.4s;
   pointer-events: none;
@@ -463,5 +463,70 @@ body {
     transform: none;
     opacity: 1;
     transition: none;
+  }
+}
+
+/* Colour themes (chosen with the switcher, remembered per visitor) */
+:root[data-theme="neon"] {
+  --canvas: #0c0616;
+  --elevated: #140a24;
+  --surface: #1b0f30;
+  --accent: #e0257f;
+  --accent-lo: #ff7ac0;
+  --accent-hi: #b3125f;
+  --secondary-accent: #ffb347;
+  --glow: #e0257f73;
+}
+
+:root[data-theme="mint"] {
+  --canvas: #06100e;
+  --elevated: #0b1715;
+  --surface: #10201d;
+  --accent: #0b8468;
+  --accent-lo: #4fe0bd;
+  --accent-hi: #076650;
+  --secondary-accent: #c8f560;
+  --glow: #0b846873;
+}
+
+/* Retro sunset posters */
+@keyframes grid-run {
+  to {
+    background-position: 0 40px;
+  }
+}
+
+.poster {
+  background: linear-gradient(180deg, #14082e 0%, #3d1466 34%, #c2337f 60%, #ff8a4c 78%, #ffc857 100%);
+}
+
+.poster-sun {
+  background: linear-gradient(180deg, #ffe66d 0%, #ff8a4c 55%, #ff3d9a 100%);
+  -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 11px, transparent 11px 15px);
+  mask-image: repeating-linear-gradient(180deg, #000 0 11px, transparent 11px 15px);
+}
+
+.poster-grid {
+  background-color: #12062a;
+  background-image:
+    linear-gradient(90deg, #ff5fb0 1.5px, transparent 1.5px),
+    linear-gradient(#ff5fb0 1.5px, transparent 1.5px);
+  background-size: 40px 40px;
+  transform: perspective(260px) rotateX(62deg);
+  transform-origin: top;
+  animation: grid-run 1.6s linear infinite;
+}
+
+.poster-title {
+  background: linear-gradient(180deg, #fff 20%, #ffe66d 60%, #ff8a4c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 #b3125f) drop-shadow(0 10px 18px #0009);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-grid {
+    animation: none;
   }
 }

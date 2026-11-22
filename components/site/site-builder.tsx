@@ -92,12 +92,13 @@ export function SiteBuilder() {
   const day = Math.min(7, 1 + Math.round((p / LAST) * 6));
 
   return (
-    <div ref={ref} className="relative mx-auto w-full max-w-[1000px]">
-      <p className="sr-only">
-        Animation: a website for a local business builds itself step by step, from a wireframe to a finished page with online booking, and then an
-        incoming phone call is answered by the AI receptionist and booked.
-      </p>
-      <div aria-hidden="true" className="absolute -inset-x-10 -bottom-16 top-16 -z-10 rounded-full opacity-80 blur-3xl" style={{ background: "radial-gradient(ellipse 60% 60% at 50% 60%, rgba(109,94,248,0.45), transparent 70%)" }} />
+    <div
+      ref={ref}
+      role="img"
+      aria-label="Animation of a website for a local business building itself, ending with a phone call answered by the AI receptionist and booked."
+      className="relative mx-auto w-full max-w-[1000px]"
+    >
+      <div aria-hidden="true" className="absolute -inset-x-10 -bottom-16 top-16 -z-10 rounded-full opacity-80 blur-3xl" style={{ background: "radial-gradient(ellipse 60% 60% at 50% 60%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%)" }} />
 
       <div aria-hidden="true" className="overflow-hidden rounded-[var(--radius-card)] border border-line-2 bg-elevated text-left shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]">
         {/* Browser bar */}

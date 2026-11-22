@@ -16,13 +16,15 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { CalendlyEmbed } from "@/components/site/calendly";
+import { DemoCallButton } from "@/components/site/demo-call";
 import { Header } from "@/components/site/header";
 import { LeadForm } from "@/components/site/lead-form";
+import { Posters } from "@/components/site/posters";
+import { ThemeSwitcher } from "@/components/site/theme-switcher";
 import {
   AUDIT_CTA,
   Eyebrow,
   Logo,
-  Placeholder,
   SectionHeading,
 } from "@/components/site/primitives";
 import { CountUp, PointerGlow, ScrollProgress, Tilt, Words } from "@/components/site/motion";
@@ -35,8 +37,8 @@ import { cn } from "@/lib/utils";
 const problems = [
   {
     icon: PhoneMissed,
-    title: "Missed calls are lost customers",
-    body: "When nobody picks up, most callers don't leave a message. They call the next business on the list.",
+    title: "What happens to the calls you miss?",
+    body: "When nobody picks up, the caller can simply try the next business on the list. You never find out they called.",
   },
   {
     icon: MoonStar,
@@ -59,7 +61,7 @@ const steps = [
   {
     label: "Step 2 — 7 days",
     title: "We build it",
-    body: "We set up your website and your AI receptionist, and connect them to your phone number and your calendar.",
+    body: "We make one of our sites yours. If you add the AI receptionist, we connect it to your phone number and your calendar.",
   },
   {
     label: "Step 3 — Every day after",
@@ -70,41 +72,53 @@ const steps = [
 
 const plans = [
   {
-    name: "Starter",
-    blurb: "Stop losing callers. Every call answered, every missed call followed up.",
-    price: "$149",
-    setup: "+ $300 one-time setup",
+    name: "Website",
+    blurb: "One of our ready-made sites, made yours. Everything included, one payment.",
+    price: 300 as number | null,
+    decimals: 0,
+    unit: "one-time",
+    note: "No monthly fee",
     features: [
-      "AI receptionist that answers calls 24/7",
+      "Pick any site from our demos",
+      "Your logo, name, services, prices and hours",
+      "Online booking built in",
+      "Domain and setup included",
+      "Live in 7 days",
+    ],
+    featured: true,
+    cta: "Get my website",
+  },
+  {
+    name: "AI receptionist",
+    blurb: "Add it to your website when you want every call answered.",
+    price: 89.99,
+    decimals: 2,
+    unit: "per month",
+    note: "Optional add-on",
+    features: [
+      "Answers calls 24/7",
+      "Books appointments into your calendar",
       "Missed-call text-back",
-      "Appointment booking",
+      "Takes a message when it can't help",
     ],
-    popular: false,
+    featured: false,
+    cta: "Add the AI receptionist",
   },
   {
-    name: "Growth",
-    blurb: "Everything in Starter, plus regular Reels that keep you in front of locals.",
-    price: "$549",
-    setup: "+ $300 one-time setup",
+    name: "Custom projects",
+    blurb: "Bigger builds: more pages, booking systems, dashboards and full platforms.",
+    price: null,
+    decimals: 0,
+    unit: "",
+    note: "Fixed quote before we start",
     features: [
-      "Everything in Starter",
-      "8 Reels a month",
-      "Posted for you to Instagram and Facebook",
+      "Everything in Website",
+      "New layouts, extra pages and features",
+      "Platforms and AI products",
+      "A platform like T-Haus (Germany): around $5,000",
     ],
-    popular: true,
-  },
-  {
-    name: "Full",
-    blurb: "The whole front desk: your website, your phones and your social media.",
-    price: "$899",
-    setup: "+ $750 one-time setup",
-    features: [
-      "A new website",
-      "AI receptionist",
-      "12 Reels a month",
-      "Comment and DM replies",
-    ],
-    popular: false,
+    featured: false,
+    cta: "Ask for a quote",
   },
 ];
 
@@ -115,7 +129,7 @@ const faqs = [
   },
   {
     q: "What if the AI can't answer?",
-    a: "It takes a message with the caller's name, number and what they need, and sends it to you right away so you can call them back.",
+    a: "It never guesses. It either forwards the call to you, or takes a message with the caller's name, number and what they need and texts it to you right away.",
   },
   {
     q: "Will callers know it's an AI?",
@@ -123,11 +137,11 @@ const faqs = [
   },
   {
     q: "Can I keep my phone number?",
-    a: "Yes. Your number stays yours. Calls are simply forwarded to the AI receptionist when you want it to answer.",
+    a: "Yes. Your number stays yours. We set up call forwarding, so the AI receptionist answers when you can't.",
   },
   {
     q: "Is there a contract?",
-    a: "There is a 3-month minimum. After that it's month-to-month.",
+    a: "The website is a single payment with no contract. The AI receptionist has a 3-month minimum, then it's month-to-month.",
   },
   {
     q: "Who owns the website?",
@@ -143,7 +157,7 @@ const jsonLd = {
   email: site.email,
   description: site.description,
   areaServed: { "@type": "Country", name: "United States" },
-  priceRange: "$149–$899 per month",
+  priceRange: "$300–$25,000",
   ...(site.phoneE164 ? { telephone: site.phoneE164 } : {}),
   sameAs: [site.linkedinUrl, site.instagramUrl].filter(Boolean),
 };
@@ -163,11 +177,12 @@ export default function Home() {
 
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="ambient-bloom absolute -top-40 left-1/2 h-[820px] w-[1400px] -translate-x-1/2" />
-        <div className="aurora aurora-a -left-40 top-24 h-[460px] w-[460px] bg-[#6d5ef8]" />
-        <div className="aurora aurora-b -right-40 top-[40vh] h-[520px] w-[520px] bg-[#35d6e8] opacity-15" />
+        <div className="aurora aurora-a -left-40 top-24 h-[460px] w-[460px] bg-accent" />
+        <div className="aurora aurora-b -right-40 top-[40vh] h-[520px] w-[520px] bg-secondary-accent opacity-15" />
         <div className="ambient-grid absolute inset-0" />
       </div>
       <PointerGlow />
+      <ThemeSwitcher />
       <ScrollProgress />
 
       <Header />
@@ -186,20 +201,36 @@ export default function Home() {
               </span>
             </h1>
             <p className="fade-up mx-auto mt-6 max-w-[52ch] text-pretty text-[1.0625rem] leading-relaxed text-ink-2" style={{ animationDelay: "560ms" }}>
-              A website and an AI receptionist for salons, med spas and auto
-              shops, live in 7 days.
+              A website and an AI receptionist for salons, med spas, dentists,
+              auto shops, HVAC and plumbers, live in 7 days.
             </p>
-            <div className="fade-up mt-9 flex w-full flex-col items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "700ms" }}>
+            <div className="fade-up mt-9 flex w-full flex-col items-center justify-center gap-3 sm:flex-row sm:items-start" style={{ animationDelay: "700ms" }}>
               <Button asChild className="w-full max-w-xs sm:w-auto sm:max-w-none">
                 <a href="#audit">
                   {AUDIT_CTA}
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </a>
               </Button>
-              <Button asChild variant="outline" className="w-full max-w-xs sm:w-auto">
-                <a href="#demo">Hear the AI receptionist</a>
-              </Button>
+              <DemoCallButton
+                business="SolidStack demo"
+                niche="local service business"
+                className="w-full max-w-xs sm:w-auto"
+                fallback={
+                  <Button asChild variant="outline" className="w-full max-w-xs sm:w-auto">
+                    <a href="#demo">Hear the AI receptionist</a>
+                  </Button>
+                }
+              />
             </div>
+            {site.phoneE164 ? (
+              <p className="fade-up mt-6 text-[0.95rem] text-ink-2" style={{ animationDelay: "780ms" }}>
+                Or call it now:{" "}
+                <a href={`tel:${site.phoneE164}`} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink underline underline-offset-4">
+                  <Phone aria-hidden="true" className="h-4 w-4" />
+                  {site.phoneDisplay || site.phoneE164}
+                </a>
+              </p>
+            ) : null}
 
             <div className="fade-up mt-16 w-full lg:mt-20" style={{ animationDelay: "850ms" }}>
               <SiteBuilder />
@@ -223,6 +254,8 @@ export default function Home() {
           </div>
         </div>
 
+        <Posters />
+
         {/* 3. Problem strip */}
         <section aria-labelledby="problem-title" className="border-y border-line bg-white/[0.012]">
           <h2 id="problem-title" className="sr-only">
@@ -239,7 +272,7 @@ export default function Home() {
                   className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-line-2 text-accent-lo"
                   style={{
                     backgroundImage:
-                      "linear-gradient(140deg, rgba(109,94,248,0.22), rgba(53,214,232,0.14))",
+                      "linear-gradient(140deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--secondary-accent) 14%, transparent))",
                   }}
                 >
                   <p.icon className={cn("h-5 w-5", p.icon === PhoneMissed && "ring-wiggle")} />
@@ -295,8 +328,8 @@ export default function Home() {
               <SectionHeading
                 center
                 eyebrow="Live demo"
-                title="Try it on a demo site."
-                accent="Call the AI receptionist."
+                title="Hear it handle a real call."
+                accent="Then try to trip it up."
                 lead="Pick a business like yours. Call the receptionist in your browser, then open the settings, change the hours or add a vacation, and call again to hear it adapt."
               />
             </Reveal>
@@ -325,7 +358,8 @@ export default function Home() {
                         <p className="mt-2 flex-1 text-[0.9rem] leading-relaxed text-ink-3">
                           A full website with a receptionist that knows the hours, prices and calendar.
                         </p>
-                        <Button asChild variant="outline" className="mt-6 w-full">
+                        <DemoCallButton business={t.config.name} niche={t.kind.toLowerCase()} variant="primary" className="mt-6 w-full" />
+                        <Button asChild variant="outline" className="mt-3 w-full">
                           <Link href={`/demo/${t.slug}`}>
                             Open the {t.kind.toLowerCase()} demo
                             <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -350,16 +384,6 @@ export default function Home() {
                 </a>
               </p>
             ) : null}
-
-            {site.showProofPlaceholder ? (
-              <div className="mt-10">
-                <Placeholder title="Customer results">
-                  Real customer quotes, call recordings or booking numbers go
-                  here once we have them. Hide this block with
-                  showProofPlaceholder in lib/site.ts.
-                </Placeholder>
-              </div>
-            ) : null}
           </div>
         </section>
 
@@ -370,35 +394,35 @@ export default function Home() {
               <SectionHeading
                 center
                 eyebrow="Pricing"
-                title="Simple monthly pricing."
-                accent="No surprises."
-                lead="Pick the plan that fits. Every plan is set up for you and live in 7 days."
+                title="From $300 to $25,000."
+                accent="You pay for what we build."
+                lead="Start with one of our ready-made sites for $300. Bigger projects are quoted up front, by how much we build."
               />
             </Reveal>
             <div className="mt-16 grid items-stretch gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(288px,100%),1fr))]">
               {plans.map((plan, i) => (
                 <Reveal key={plan.name} delay={i * 110} className="h-full">
-                  <Tilt max={4} className={cn(plan.popular && "spin-border")}>
+                  <Tilt max={4} className={cn(plan.featured && "spin-border")}>
                   <div
                     className={cn(
                       "relative z-[1] flex h-full flex-col rounded-[var(--radius-card)] border p-7",
-                      plan.popular
-                        ? "border-accent-lo/40 shadow-[0_30px_80px_-30px_rgba(109,94,248,0.55)]"
+                      plan.featured
+                        ? "border-accent-lo/40 shadow-[0_30px_80px_-30px_var(--glow)]"
                         : "card-lit border-line",
                     )}
                     style={
-                      plan.popular
+                      plan.featured
                         ? {
                             backgroundImage:
-                              "linear-gradient(180deg, rgba(109,94,248,0.14), rgba(109,94,248,0.04))",
+                              "linear-gradient(180deg, color-mix(in srgb, var(--accent) 14%, transparent), color-mix(in srgb, var(--accent) 4%, transparent))",
                             backgroundColor: "var(--elevated)",
                           }
                         : undefined
                     }
                   >
-                    {plan.popular ? (
+                    {plan.featured ? (
                       <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-white">
-                        Most popular
+                        Start here
                       </span>
                     ) : null}
                     <h3 className="font-mono text-[0.78rem] font-normal uppercase tracking-[0.18em] text-ink-2">
@@ -410,12 +434,12 @@ export default function Home() {
                         className="font-semibold tracking-[-0.04em] text-ink"
                         style={{ fontSize: "clamp(2.1rem, 3.4vw, 2.7rem)", lineHeight: 1 }}
                       >
-                        <CountUp value={Number(plan.price.replace("$", ""))} prefix="$" />
+                        {plan.price === null ? "Up to $25k" : <CountUp value={plan.price} decimals={plan.decimals} prefix="$" />}
                       </span>
-                      <span className="text-[0.875rem] text-ink-3">per month</span>
+                      <span className="text-[0.875rem] text-ink-3">{plan.unit}</span>
                     </p>
                     <p className="mt-3 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-accent-lo">
-                      {plan.setup}
+                      {plan.note}
                     </p>
                     <ul className="mt-7 flex flex-1 flex-col gap-3">
                       {plan.features.map((f) => (
@@ -426,9 +450,7 @@ export default function Home() {
                       ))}
                     </ul>
                     <Button asChild variant="outline" className="mt-8 w-full">
-                      <a href="#audit" aria-label={`Start with ${plan.name}`}>
-                        Start with {plan.name}
-                      </a>
+                      <a href="#audit">{plan.cta}</a>
                     </Button>
                   </div>
                   </Tilt>
@@ -436,7 +458,7 @@ export default function Home() {
               ))}
             </div>
             <p className="mx-auto mt-12 max-w-[64ch] text-center text-[0.9rem] leading-relaxed text-ink-3">
-              Month-to-month after a 3-month minimum.
+              The AI receptionist is month-to-month after a 3-month minimum.
             </p>
           </div>
         </section>
@@ -450,8 +472,10 @@ export default function Home() {
                   <Eyebrow>Custom projects</Eyebrow>
                   <h2 className="mt-4 text-[1.6rem] text-ink">Need something bigger?</h2>
                   <p className="mt-3 max-w-[58ch] text-[0.95rem] leading-relaxed text-ink-3">
-                    We also build SaaS dashboards and AI products. Tell us what
-                    you have in mind and we&apos;ll send you a fixed quote.
+                    We also build SaaS dashboards, AI products and full
+                    platforms, such as T-Haus for a German client. Projects
+                    like these run from about $5,000 up to $25,000. Tell us
+                    what you have in mind and we&apos;ll send you a fixed quote.
                   </p>
                 </div>
                 <Button asChild variant="outline" className="shrink-0 self-start lg:self-auto">

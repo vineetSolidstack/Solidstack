@@ -50,7 +50,7 @@ export function PointerGlow() {
       ref={ref}
       aria-hidden="true"
       className="pointer-events-none fixed left-0 top-0 z-0 hidden h-[600px] w-[600px] rounded-full opacity-60 [@media(pointer:fine)]:block"
-      style={{ background: "radial-gradient(circle, rgba(109,94,248,0.16), transparent 62%)", transition: "transform 0.5s cubic-bezier(0.22,1,0.36,1)" }}
+      style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%)", transition: "transform 0.5s cubic-bezier(0.22,1,0.36,1)" }}
     />
   );
 }
@@ -79,7 +79,7 @@ export function Tilt({ children, className, max = 7 }: { children: React.ReactNo
 }
 
 /** Counts up to a number the first time it scrolls into view. */
-export function CountUp({ value, prefix = "" }: { value: number; prefix?: string }) {
+export function CountUp({ value, prefix = "", decimals = 0 }: { value: number; prefix?: string; decimals?: number }) {
   const ref = React.useRef<HTMLSpanElement>(null);
   React.useEffect(() => {
     const el = ref.current;
@@ -92,7 +92,7 @@ export function CountUp({ value, prefix = "" }: { value: number; prefix?: string
         const start = performance.now();
         const tick = (now: number) => {
           const k = Math.min(1, (now - start) / 1100);
-          el.textContent = `${prefix}${Math.round(value * (1 - Math.pow(1 - k, 3)))}`;
+          el.textContent = `${prefix}${(value * (1 - Math.pow(1 - k, 3))).toFixed(decimals)}`;
           if (k < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
@@ -104,11 +104,11 @@ export function CountUp({ value, prefix = "" }: { value: number; prefix?: string
       io.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [value, prefix]);
+  }, [value, prefix, decimals]);
   return (
     <span ref={ref} className="tabular-nums">
       {prefix}
-      {value}
+      {value.toFixed(decimals)}
     </span>
   );
 }
