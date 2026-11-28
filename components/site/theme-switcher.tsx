@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Play } from "lucide-react";
+import { Play, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const themes = [
@@ -29,10 +29,12 @@ function remember(id: string | null) {
 /**
  * Recolours the landing page. By default the theme changes by itself every
  * 10 seconds; picking one stops that and is remembered for the visitor.
+ * Shown as one small dot until it is tapped.
  */
 export function ThemeSwitcher() {
   const [auto, setAuto] = React.useState(true);
   const [theme, setTheme] = React.useState("midnight");
+  const [open, setOpen] = React.useState(false);
 
   // Restore a visitor's earlier choice.
   React.useEffect(() => {
@@ -75,17 +77,35 @@ export function ThemeSwitcher() {
     remember(null);
   }
 
+  const current = themes.find((t) => t.id === theme) ?? themes[0];
+  const spot = "absolute right-3 top-[82px] z-40 min-[560px]:fixed min-[560px]:bottom-4 min-[560px]:right-4 min-[560px]:top-auto";
+
+  if (!open) {
+    return (
+      <button
+        type="button"
+        aria-label="Choose a colour theme"
+        aria-expanded={false}
+        title="Colour theme"
+        onClick={() => setOpen(true)}
+        className={cn(spot, "flex h-8 w-8 items-center justify-center rounded-full border border-line-2 bg-canvas/70 opacity-70 backdrop-blur-xl transition-opacity hover:opacity-100")}
+      >
+        <span aria-hidden="true" className="h-3.5 w-3.5 rounded-full" style={{ background: current.swatch }} />
+      </button>
+    );
+  }
+
   return (
-    <div role="group" aria-label="Colour theme" className="absolute right-3 top-[82px] z-40 flex origin-top-right scale-[0.8] min-[560px]:fixed items-center gap-1 rounded-full border border-line-2 bg-canvas/85 p-1.5 backdrop-blur-xl min-[560px]:bottom-4 min-[560px]:right-4 min-[560px]:top-auto min-[560px]:scale-100">
+    <div role="group" aria-label="Colour theme" className={cn(spot, "flex items-center gap-0.5 rounded-full border border-line-2 bg-canvas/85 p-1 backdrop-blur-xl")}>
       <button
         type="button"
         aria-label="Change colours automatically"
         aria-pressed={auto}
         title="Auto"
         onClick={resume}
-        className={cn("flex h-9 w-9 items-center justify-center rounded-full border-2 text-ink-2 transition-colors", auto ? "border-white text-white" : "border-transparent hover:border-white/40")}
+        className={cn("flex h-8 w-8 items-center justify-center rounded-full border-2 text-ink-2 transition-colors", auto ? "border-white text-white" : "border-transparent hover:border-white/40")}
       >
-        <Play aria-hidden="true" className="h-3.5 w-3.5 fill-current" />
+        <Play aria-hidden="true" className="h-3 w-3 fill-current" />
       </button>
       {themes.map((t) => (
         <button
@@ -96,13 +116,16 @@ export function ThemeSwitcher() {
           title={t.name}
           onClick={() => choose(t.id)}
           className={cn(
-            "flex h-9 w-9 items-center justify-center rounded-full border-2 transition-all duration-500",
-            theme === t.id ? (auto ? "scale-110 border-white/50" : "border-white") : "border-transparent hover:border-white/40",
+            "flex h-8 w-8 items-center justify-center rounded-full border-2 transition-colors duration-500",
+            theme === t.id ? (auto ? "border-white/50" : "border-white") : "border-transparent hover:border-white/40",
           )}
         >
-          <span aria-hidden="true" className="h-6 w-6 rounded-full" style={{ background: t.swatch }} />
+          <span aria-hidden="true" className="h-5 w-5 rounded-full" style={{ background: t.swatch }} />
         </button>
       ))}
+      <button type="button" aria-label="Hide colour themes" title="Hide" onClick={() => setOpen(false)} className="flex h-8 w-8 items-center justify-center rounded-full text-ink-3 hover:text-ink">
+        <X aria-hidden="true" className="h-3.5 w-3.5" />
+      </button>
     </div>
   );
 }
