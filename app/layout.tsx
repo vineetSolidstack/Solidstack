@@ -53,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "document.documentElement.classList.add('js');try{var t=localStorage.getItem('ss-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}",
+              "document.documentElement.classList.add('js');try{var t=localStorage.getItem('ss-theme');if(t&&t!=='midnight')document.documentElement.dataset.theme=t}catch(e){}",
           }}
         />
         <a

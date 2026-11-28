@@ -466,6 +466,34 @@ body {
   }
 }
 
+/* Registered as colours so a theme change fades instead of snapping. */
+@property --canvas { syntax: "<color>"; inherits: true; initial-value: #08080b; }
+@property --elevated { syntax: "<color>"; inherits: true; initial-value: #0d0d12; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: #121218; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #6d5ef8; }
+@property --accent-lo { syntax: "<color>"; inherits: true; initial-value: #8f84ff; }
+@property --accent-hi { syntax: "<color>"; inherits: true; initial-value: #4b3ae8; }
+@property --secondary-accent { syntax: "<color>"; inherits: true; initial-value: #35d6e8; }
+@property --glow { syntax: "<color>"; inherits: true; initial-value: #6d5ef873; }
+
+:root {
+  transition:
+    --canvas 1.4s ease,
+    --elevated 1.4s ease,
+    --surface 1.4s ease,
+    --accent 1.4s ease,
+    --accent-lo 1.4s ease,
+    --accent-hi 1.4s ease,
+    --secondary-accent 1.4s ease,
+    --glow 1.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    transition: none;
+  }
+}
+
 /* Colour themes (chosen with the switcher, remembered per visitor) */
 :root[data-theme="neon"] {
   --canvas: #0c0616;
@@ -534,15 +562,15 @@ body {
 
 /* Photo behind the hero, shown only with the Neon coast theme */
 .theme-photo {
-  display: none;
   background: url("/landing/neon-street.jpg") center 60% / cover no-repeat;
   /* Dimmed and softened so the headline stays easy to read. */
-  opacity: 0.34;
+  opacity: 0;
+  transition: opacity 1.4s ease;
   filter: blur(4px) saturate(1.25);
   -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
 }
 
 :root[data-theme="neon"] .theme-photo {
-  display: block;
+  opacity: 0.34;
 }
