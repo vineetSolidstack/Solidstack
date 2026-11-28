@@ -179,6 +179,7 @@ export default function Home() {
         <div className="ambient-bloom absolute -top-40 left-1/2 h-[820px] w-[1400px] -translate-x-1/2" />
         <div className="aurora aurora-a -left-40 top-24 h-[460px] w-[460px] bg-accent" />
         <div className="aurora aurora-b -right-40 top-[40vh] h-[520px] w-[520px] bg-secondary-accent opacity-15" />
+        <div className="theme-photo absolute inset-x-0 top-0 h-[110vh]" />
         <div className="ambient-grid absolute inset-0" />
       </div>
       <PointerGlow />

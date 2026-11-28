@@ -11,8 +11,8 @@ const posters = [
 /** Three retro-sunset "movie poster" ads for our own offers. */
 export function Posters() {
   return (
-    <section aria-label="Our offers" className="container-page py-16 lg:py-24">
-      <ul className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
+    <section aria-label="Our offers" className="poster-stage relative isolate overflow-hidden py-16 lg:py-24">
+      <ul className="container-page grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
         {posters.map((p, i) => (
           <li key={p.title}>
             <Reveal delay={i * 120} className="h-full">

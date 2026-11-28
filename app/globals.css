@@ -530,3 +530,29 @@ body {
     animation: none;
   }
 }
+
+/* Photo behind the hero, shown only with the Neon coast theme */
+.theme-photo {
+  display: none;
+  background: url("/landing/neon-street.jpg") center 60% / cover no-repeat;
+  /* Dimmed and softened so the headline stays easy to read. */
+  opacity: 0.34;
+  filter: blur(4px) saturate(1.25);
+  -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+}
+
+:root[data-theme="neon"] .theme-photo {
+  display: block;
+}
+
+/* Night-city backdrop behind the promo posters */
+.poster-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, var(--canvas) 0%, color-mix(in srgb, var(--canvas) 45%, transparent) 30%, color-mix(in srgb, var(--canvas) 45%, transparent) 70%, var(--canvas) 100%),
+    url("/landing/city-night.jpg") center / cover no-repeat;
+}
