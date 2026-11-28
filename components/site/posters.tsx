@@ -45,10 +45,10 @@ const posters = [
 /** Three cinematic, photo-backed "film poster" ads for our own offers. */
 export function Posters() {
   return (
-    <section aria-label="Our offers" className="container-page py-16 lg:py-24">
-      <ul className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
+    <section aria-label="Our offers" className="container-page py-10 min-[700px]:py-16 lg:py-24">
+      <ul className="no-scrollbar -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 py-6 min-[700px]:mx-0 min-[700px]:grid min-[700px]:gap-5 min-[700px]:overflow-visible min-[700px]:p-0 min-[700px]:gap-6 [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]">
         {posters.map((p, i) => (
-          <li key={p.no}>
+          <li key={p.no} className="w-[82%] shrink-0 snap-center min-[700px]:w-auto">
             <Reveal delay={i * 130} className="h-full">
               <Tilt max={8}>
                 <a
@@ -110,6 +110,7 @@ export function Posters() {
           </li>
         ))}
       </ul>
+      <p aria-hidden="true" className="text-center font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ink-3 min-[700px]:hidden">Swipe to see more →</p>
     </section>
   );
 }

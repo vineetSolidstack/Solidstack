@@ -19,6 +19,7 @@ import { CalendlyEmbed } from "@/components/site/calendly";
 import { DemoCallButton } from "@/components/site/demo-call";
 import { Header } from "@/components/site/header";
 import { LeadForm } from "@/components/site/lead-form";
+import { MobileCta } from "@/components/site/mobile-cta";
 import { Posters } from "@/components/site/posters";
 import { ThemeSwitcher } from "@/components/site/theme-switcher";
 import {
@@ -178,12 +179,18 @@ export default function Home() {
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="ambient-bloom absolute -top-40 left-1/2 h-[820px] w-[1400px] -translate-x-1/2" />
         <div className="aurora aurora-a -left-40 top-24 h-[460px] w-[460px] bg-accent" />
-        <div className="aurora aurora-b -right-40 top-[40vh] h-[520px] w-[520px] bg-secondary-accent opacity-15" />
-        <div className="theme-photo absolute inset-x-0 top-0 h-[110vh]" />
+        <div className="aurora aurora-b -right-40 top-[40vh] h-[520px] w-[520px] bg-secondary-accent" />
         <div className="ambient-grid absolute inset-0" />
+      </div>
+      {/* Hero photo per theme. Scrolls away with the hero so later sections stay easy to read. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[110vh] overflow-hidden">
+        <div className="theme-photo theme-photo-midnight absolute inset-0" />
+        <div className="theme-photo theme-photo-neon absolute inset-0" />
+        <div className="theme-photo theme-photo-mint absolute inset-0" />
       </div>
       <PointerGlow />
       <ThemeSwitcher />
+      <MobileCta />
       <ScrollProgress />
 
       <Header />
@@ -334,9 +341,9 @@ export default function Home() {
                 lead="Pick a business like yours. Call the receptionist in your browser, then open the settings, change the hours or add a vacation, and call again to hear it adapt."
               />
             </Reveal>
-            <ul className="mt-14 grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(288px,100%),1fr))]">
+            <ul className="mt-8 no-scrollbar -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 py-6 min-[700px]:mx-0 min-[700px]:grid min-[700px]:gap-5 min-[700px]:overflow-visible min-[700px]:p-0 min-[700px]:mt-14 [grid-template-columns:repeat(auto-fit,minmax(288px,1fr))]">
               {templates.map((t, i) => (
-                <li key={t.slug}>
+                <li key={t.slug} className="w-[82%] shrink-0 snap-center min-[700px]:w-auto">
                   <Reveal delay={i * 110} className="h-full">
                     <Tilt>
                     <div className="group card-lit flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line transition-colors duration-500 hover:border-accent-lo/50">
@@ -373,6 +380,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <p aria-hidden="true" className="text-center font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ink-3 min-[700px]:hidden">Swipe to see more →</p>
             <p className="mt-8 text-center text-[0.9rem] text-ink-2">
               You&apos;ll be speaking to an AI assistant. The demo businesses are made up.
             </p>
@@ -400,9 +408,9 @@ export default function Home() {
                 lead="Start with one of our ready-made sites for $300. Bigger projects are quoted up front, by how much we build."
               />
             </Reveal>
-            <div className="mt-16 grid items-stretch gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(288px,100%),1fr))]">
+            <div className="mt-8 items-stretch no-scrollbar -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 py-6 min-[700px]:mx-0 min-[700px]:grid min-[700px]:gap-5 min-[700px]:overflow-visible min-[700px]:p-0 min-[700px]:mt-16 [grid-template-columns:repeat(auto-fit,minmax(288px,1fr))]">
               {plans.map((plan, i) => (
-                <Reveal key={plan.name} delay={i * 110} className="h-full">
+                <Reveal key={plan.name} delay={i * 110} className="h-auto w-[82%] shrink-0 snap-center min-[700px]:w-auto min-[700px]:h-full">
                   <Tilt max={4} className={cn(plan.featured && "spin-border")}>
                   <div
                     className={cn(
@@ -458,7 +466,8 @@ export default function Home() {
                 </Reveal>
               ))}
             </div>
-            <p className="mx-auto mt-12 max-w-[64ch] text-center text-[0.9rem] leading-relaxed text-ink-3">
+            <p aria-hidden="true" className="text-center font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ink-3 min-[700px]:hidden">Swipe to see more →</p>
+            <p className="mx-auto mt-8 max-w-[64ch] text-center text-[0.9rem] leading-relaxed text-ink-3">
               The AI receptionist is month-to-month after a 3-month minimum.
             </p>
           </div>

@@ -350,6 +350,7 @@ body {
 }
 
 .aurora-b {
+  opacity: 0.15;
   animation: aurora-b 26s ease-in-out infinite;
 }
 
@@ -560,9 +561,10 @@ body {
   }
 }
 
-/* Photo behind the hero, shown only with the Neon coast theme */
+/* A photo behind the hero for each theme; they cross-fade when the theme changes */
 .theme-photo {
-  background: url("/landing/neon-street.jpg") center 60% / cover no-repeat;
+  background-position: center 60%;
+  background-size: cover;
   /* Dimmed and softened so the headline stays easy to read. */
   opacity: 0;
   transition: opacity 1.4s ease;
@@ -571,6 +573,33 @@ body {
   mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
 }
 
-:root[data-theme="neon"] .theme-photo {
-  opacity: 0.34;
+.theme-photo-midnight {
+  background-image: linear-gradient(#3b2bd066, #3b2bd066), url("/landing/night-lights.jpg");
+}
+
+.theme-photo-neon {
+  background-image: url("/landing/neon-street.jpg");
+}
+
+.theme-photo-mint {
+  background-image: linear-gradient(#0b846899, #0b846899), url("/landing/city-aerial.jpg");
+  background-blend-mode: color, normal;
+}
+
+:root:not([data-theme]) .theme-photo-midnight,
+:root[data-theme="neon"] .theme-photo-neon,
+:root[data-theme="mint"] .theme-photo-mint {
+  opacity: 0.3;
+}
+
+/* Phones: the drifting glows are as wide as the screen, so keep them faint. */
+@media (max-width: 640px) {
+  .aurora {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+
+  .aurora-b {
+    opacity: 0.1;
+  }
 }

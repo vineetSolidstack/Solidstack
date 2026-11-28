@@ -76,7 +76,7 @@ export function ThemeSwitcher() {
   }
 
   return (
-    <div role="group" aria-label="Colour theme" className="fixed bottom-4 right-4 z-40 flex items-center gap-1 rounded-full border border-line-2 bg-canvas/85 p-1.5 backdrop-blur-xl">
+    <div role="group" aria-label="Colour theme" className="absolute right-3 top-[82px] z-40 flex origin-top-right scale-[0.8] min-[560px]:fixed items-center gap-1 rounded-full border border-line-2 bg-canvas/85 p-1.5 backdrop-blur-xl min-[560px]:bottom-4 min-[560px]:right-4 min-[560px]:top-auto min-[560px]:scale-100">
       <button
         type="button"
         aria-label="Change colours automatically"

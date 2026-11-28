@@ -141,7 +141,7 @@ export function SiteBuilder() {
             </div>
 
             {/* Headline + photo */}
-            <div className="grid min-h-0 flex-1 grid-cols-1 gap-[5%] sm:grid-cols-[1.1fr_0.9fr]">
+            <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[36%_1fr] gap-[4%] sm:grid-cols-[1.1fr_0.9fr] sm:grid-rows-1 sm:gap-[5%]">
               <div className="flex flex-col justify-center gap-[7%]">
                 <div className={cn(ease, "min-h-[2.2em] rounded-lg leading-[1.02] text-[clamp(1.25rem,3.9vw,2.9rem)]", th.heading, !on("headline") && wire)}>
                   {shown}
@@ -159,12 +159,12 @@ export function SiteBuilder() {
                   Book online
                 </span>
               </div>
-              <div className={cn(ease, "relative hidden overflow-hidden rounded-xl sm:block", !on("photo") && wire)}>
+              <div className={cn(ease, "relative order-first overflow-hidden rounded-xl sm:order-none", !on("photo") && wire)}>
                 <Image
                   src={`/demo/${t.slug}/hero.jpg`}
                   alt=""
                   fill
-                  sizes="420px"
+                  sizes="(min-width: 640px) 420px, 90vw"
                   className="object-cover transition-[clip-path] duration-[900ms] ease-[var(--ease)]"
                   style={{ clipPath: on("photo") ? "inset(0 0 0 0)" : "inset(0 100% 0 0)" }}
                 />
@@ -207,7 +207,7 @@ export function SiteBuilder() {
           {/* Live stamp */}
           <span
             className={cn(
-              "absolute left-[5%] top-[14%] flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-500 ease-[var(--ease)] sm:left-auto sm:right-[5%]",
+              "absolute right-[7%] top-[15%] flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-500 ease-[var(--ease)] sm:right-[5%] sm:top-[14%]",
               on("live") ? "scale-100 opacity-100" : "scale-75 opacity-0",
             )}
           >
