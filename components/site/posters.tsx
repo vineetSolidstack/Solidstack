@@ -1,38 +1,107 @@
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
 import { Tilt } from "@/components/site/motion";
 
 const posters = [
-  { kicker: "Now showing", title: "Your website", price: "$300", line: "One payment. Live in 7 days.", href: "#pricing" },
-  { kicker: "Open all night", title: "Never miss a call", price: "$89.99/mo", line: "AI receptionist, answering 24/7.", href: "#demo" },
-  { kicker: "The big one", title: "Go big", price: "up to $25k", line: "Custom platforms and AI products.", href: "#custom" },
+  {
+    no: "01",
+    kicker: "Now showing",
+    title: ["Your", "website"],
+    price: "$300",
+    unit: "one payment",
+    line: "Pick a site. We make it yours. Live in 7 days.",
+    href: "#pricing",
+    image: "/landing/neon-street.jpg",
+    tint: "#ff2e93",
+    glow: "#ff2e9366",
+  },
+  {
+    no: "02",
+    kicker: "Open all night",
+    title: ["Never miss", "a call"],
+    price: "$89.99",
+    unit: "per month",
+    line: "An AI receptionist that answers 24/7 and books the appointment.",
+    href: "#demo",
+    image: "/landing/night-lights.jpg",
+    tint: "#22d3ee",
+    glow: "#22d3ee55",
+  },
+  {
+    no: "03",
+    kicker: "The big one",
+    title: ["Go", "big"],
+    price: "Up to $25k",
+    unit: "fixed quote",
+    line: "Custom platforms, dashboards and AI products.",
+    href: "#custom",
+    image: "/landing/city-aerial.jpg",
+    tint: "#ffb020",
+    glow: "#ffb02055",
+  },
 ];
 
-/** Three retro-sunset "movie poster" ads for our own offers. */
+/** Three cinematic, photo-backed "film poster" ads for our own offers. */
 export function Posters() {
   return (
-    <section aria-label="Our offers" className="poster-stage relative isolate overflow-hidden py-16 lg:py-24">
-      <ul className="container-page grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
+    <section aria-label="Our offers" className="container-page py-16 lg:py-24">
+      <ul className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
         {posters.map((p, i) => (
-          <li key={p.title}>
-            <Reveal delay={i * 120} className="h-full">
-              <Tilt max={9}>
-                <a href={p.href} className="poster group relative flex aspect-[4/5] flex-col overflow-hidden rounded-[var(--radius-card)] border border-white/15 p-6 text-white shadow-[0_30px_80px_-30px_#ff3d9a99]">
-                  <span aria-hidden="true" className="poster-sun float-y absolute left-1/2 top-[30%] h-[46%] w-[58%] -translate-x-1/2 rounded-full" />
-                  <span aria-hidden="true" className="absolute inset-x-[-40%] bottom-0 top-[66%] overflow-hidden">
-                    <span className="poster-grid absolute inset-x-0 top-0 h-[260%]" />
-                  </span>
-                  <span aria-hidden="true" className="absolute inset-x-0 top-[66%] h-px bg-[#ffe66d] shadow-[0_0_18px_4px_#ff8a4c]" />
+          <li key={p.no}>
+            <Reveal delay={i * 130} className="h-full">
+              <Tilt max={8}>
+                <a
+                  href={p.href}
+                  className="group relative isolate flex aspect-[3/4] flex-col overflow-hidden rounded-[var(--radius-card)] text-white"
+                  style={{ boxShadow: `0 40px 90px -35px ${p.glow}, 0 0 0 1px #ffffff1f` }}
+                >
+                  {/* Photo, colour wash and film grain */}
+                  <Image
+                    src={p.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1000px) 380px, 100vw"
+                    className="-z-20 scale-105 object-cover transition-transform duration-[1600ms] ease-[var(--ease)] group-hover:scale-[1.16]"
+                  />
+                  <span aria-hidden="true" className="absolute inset-0 -z-10 mix-blend-color" style={{ backgroundColor: p.tint, opacity: 0.55 }} />
+                  <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/10 to-black/90" />
+                  <span aria-hidden="true" className="poster-scan absolute inset-0 -z-10" />
 
-                  <span className="relative font-mono text-[0.7rem] uppercase tracking-[0.2em] text-[#ffd9ec]">{p.kicker}</span>
-                  <span className="poster-title relative mt-2 text-[2.5rem] font-black uppercase italic leading-[0.92] tracking-[-0.03em]">{p.title}</span>
-                  <span className="relative mt-auto flex items-end justify-between gap-3 rounded-2xl bg-[#12062a]/80 p-4 backdrop-blur">
-                    <span>
-                      <span className="block text-[1.7rem] font-black italic leading-none text-[#ffe66d]">{p.price}</span>
-                      <span className="mt-1.5 block text-[0.88rem] text-white">{p.line}</span>
+                  {/* Inner frame, like a printed poster */}
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[calc(var(--radius-card)-0.6rem)] border border-white/25" />
+
+                  <span className="relative flex items-center justify-between p-7 font-mono text-[0.68rem] uppercase tracking-[0.22em]">
+                    <span className="flex items-center gap-2">
+                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: p.tint, boxShadow: `0 0 10px 2px ${p.tint}` }} />
+                      {p.kicker}
                     </span>
-                    <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#ffe66d] text-[#12062a] transition-transform group-hover:translate-x-1">
-                      <ArrowRight className="h-5 w-5" />
+                    <span aria-hidden="true" className="text-white/70">
+                      {p.no} / 03
+                    </span>
+                  </span>
+
+                  <span className="relative mt-auto block px-7">
+                    <span className="block font-black uppercase italic leading-[0.86] tracking-[-0.04em]" style={{ fontSize: "clamp(2.9rem, 5.2vw, 4.1rem)" }}>
+                      <span className="block">{p.title[0]}</span>
+                      <span className="poster-neon block" style={{ color: p.tint, "--neon": p.tint } as React.CSSProperties}>
+                        {p.title[1]}
+                      </span>
+                    </span>
+                    <span className="mt-4 block max-w-[26ch] text-[0.95rem] leading-snug text-white/90">{p.line}</span>
+                  </span>
+
+                  <span className="relative m-3 mt-6 flex items-center justify-between gap-3 rounded-[calc(var(--radius-card)-0.6rem)] border border-white/15 bg-black/55 px-5 py-4 backdrop-blur-md">
+                    <span>
+                      <span className="block text-[1.75rem] font-black leading-none tracking-[-0.03em]">{p.price}</span>
+                      <span className="mt-1.5 block font-mono text-[0.66rem] uppercase tracking-[0.18em] text-white/75">{p.unit}</span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-black transition-transform duration-500 ease-[var(--ease)] group-hover:rotate-45"
+                      style={{ backgroundColor: p.tint }}
+                    >
+                      <ArrowUpRight className="h-5 w-5" />
                     </span>
                   </span>
                 </a>
