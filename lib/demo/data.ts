@@ -57,6 +57,8 @@ export type Template = {
   slug: string;
   kind: string;
   tagline: string;
+  /** Main photo, also used on the landing page. */
+  hero: string;
   intro: string;
   theme: {
     bg: string;
@@ -121,6 +123,7 @@ const week = (open: string, close: string, sat: DayHours): DayHours[] => [
 export const templates: Template[] = [
   {
     slug: "salon",
+    hero: "/demo/salon/hero.webp",
     kind: "Hair salon",
     tagline: "Hair studio",
     intro: "Cuts, colour and styling by appointment. Book online in under a minute, or call any time and our AI receptionist will find you a spot.",
@@ -185,6 +188,7 @@ export const templates: Template[] = [
   },
   {
     slug: "auto",
+    hero: "/demo/auto/hero.jpg",
     kind: "Auto shop",
     tagline: "Auto repair",
     intro: "Brakes, oil, diagnostics and tires. Book a slot online in under a minute, or call any time. Our AI receptionist answers even when we're under a car.",
@@ -250,6 +254,7 @@ export const templates: Template[] = [
   },
   {
     slug: "dental",
+    hero: "/demo/dental/hero.jpg",
     kind: "Dental practice",
     tagline: "Family dentistry",
     intro: "Check-ups, cleanings and whitening for the whole family. Book online in under a minute, or call any time and our AI receptionist will book your visit.",

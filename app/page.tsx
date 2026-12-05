@@ -349,7 +349,7 @@ export default function Home() {
                     <div className="group card-lit flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line transition-colors duration-500 hover:border-accent-lo/50">
                       <div aria-hidden="true" className="relative flex h-48 flex-col justify-end overflow-hidden p-5 text-white">
                         <Image
-                          src={`/demo/${t.slug}/hero.jpg`}
+                          src={t.hero}
                           alt=""
                           fill
                           sizes="(min-width: 900px) 380px, 100vw"

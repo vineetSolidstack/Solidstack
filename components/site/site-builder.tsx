@@ -161,7 +161,7 @@ export function SiteBuilder() {
               </div>
               <div className={cn(ease, "relative order-first overflow-hidden rounded-xl sm:order-none", !on("photo") && wire)}>
                 <Image
-                  src={`/demo/${t.slug}/hero.jpg`}
+                  src={t.hero}
                   alt=""
                   fill
                   sizes="(min-width: 640px) 420px, 90vw"
