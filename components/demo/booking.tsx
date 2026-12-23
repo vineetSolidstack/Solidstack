@@ -52,6 +52,18 @@ export function BookingWidget({
   const [extraValue, setExtraValue] = React.useState("");
   const [error, setError] = React.useState("");
   const [done, setDone] = React.useState<Booking | null>(null);
+  const doneRef = React.useRef<HTMLDivElement>(null);
+
+  // The confirmation card is far shorter than the form it replaces, so on a phone the page would
+  // stay scrolled past it. Bring the card into view and move focus to it.
+  React.useEffect(() => {
+    const el = doneRef.current;
+    if (!done || !el) return;
+    el.focus({ preventScroll: true });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Aligned to the top (not centred) so the sticky "Book online / Call" bar on phones doesn't cover the card's button.
+    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }, [done]);
 
   const service = config.services.find((s) => s.id === serviceId) ?? config.services[0];
   const hasStaff = config.staff.length > 0;
@@ -121,7 +133,7 @@ export function BookingWidget({
   if (done) {
     const d = new Date(Number(done.day.slice(0, 4)), Number(done.day.slice(5, 7)) - 1, Number(done.day.slice(8)));
     return (
-      <div role="status" className="rounded-[var(--d-r-lg)] border border-[var(--d-line)] bg-[var(--d-card)] p-8 text-center sm:p-12">
+      <div ref={doneRef} tabIndex={-1} role="status" className="scroll-mt-6 rounded-[var(--d-r-lg)] outline-none border border-[var(--d-line)] bg-[var(--d-card)] p-8 text-center sm:p-12">
         <CalendarCheck aria-hidden="true" className="mx-auto h-10 w-10 text-[var(--d-accent)]" />
         <h3 className={cn("mt-5 text-[1.9rem] leading-tight", headingClass)}>You&apos;re booked, {done.name}.</h3>
         <p className="mt-3 text-[1.05rem]">
