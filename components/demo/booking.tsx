@@ -15,7 +15,7 @@ const stepTitle = "text-[0.78rem] font-semibold uppercase tracking-[0.16em] text
 const pill =
   "min-h-11 rounded-[var(--d-radius)] border border-[var(--d-line)] px-4 text-[0.92rem] transition-colors hover:border-[var(--d-accent)] aria-pressed:border-[var(--d-accent)] aria-pressed:bg-[var(--d-accent)] aria-pressed:text-[var(--d-accent-fg)]";
 const field =
-  "h-12 w-full rounded-[var(--d-r-sm)] border border-[var(--d-line)] bg-[var(--d-bg)] px-4 text-[0.95rem] placeholder:text-[var(--d-muted)]";
+  "h-12 w-full rounded-[var(--d-r-sm)] border border-[var(--d-line)] bg-[var(--d-bg)] px-4 text-base placeholder:text-[var(--d-muted)]";
 
 /** Online booking: service → day → time → details. Shares one calendar with the phone receptionist. */
 export function BookingWidget({
