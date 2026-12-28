@@ -185,7 +185,8 @@ export function BookingWidget({
         {hasStaff ? (
           <fieldset>
             <legend className={stepTitle}>2. Choose your {staffNoun}</legend>
-            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {/* One per row on a phone: two columns left ~70px for the text, which cut every label short. */}
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               {[{ id: "", name: `Any ${staffNoun}`, role: "Earliest time" }, ...config.staff].map((p) => {
                 const can = p.id === "" || does(p as (typeof config.staff)[number]);
                 return (
@@ -204,8 +205,8 @@ export function BookingWidget({
                       {p.id ? p.name.replace(/^Dr\.?\s*/, "").charAt(0) : "✦"}
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-[0.95rem] font-medium">{p.name}</span>
-                      <span className="block truncate text-[0.78rem] opacity-75">{can ? p.role : `No ${service.name.toLowerCase()}`}</span>
+                      <span className="block wrap-anywhere text-[0.95rem] font-medium">{p.name}</span>
+                      <span className="block wrap-anywhere text-[0.78rem] opacity-75">{can ? p.role : `No ${service.name.toLowerCase()}`}</span>
                     </span>
                   </button>
                 );
