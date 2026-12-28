@@ -15,7 +15,7 @@ const stepTitle = "text-[0.78rem] font-semibold uppercase tracking-[0.16em] text
 const pill =
   "min-h-11 rounded-[var(--d-radius)] border border-[var(--d-line)] px-4 text-[0.92rem] transition-colors hover:border-[var(--d-accent)] aria-pressed:border-[var(--d-accent)] aria-pressed:bg-[var(--d-accent)] aria-pressed:text-[var(--d-accent-fg)]";
 const field =
-  "h-12 w-full rounded-[var(--d-r-sm)] border border-[var(--d-line)] bg-[var(--d-bg)] px-4 text-[0.95rem] placeholder:text-[var(--d-muted)]";
+  "h-12 w-full rounded-[var(--d-r-sm)] border border-[var(--d-line)] bg-[var(--d-bg)] px-4 text-base placeholder:text-[var(--d-muted)]";
 
 /** Online booking: service → day → time → details. Shares one calendar with the phone receptionist. */
 export function BookingWidget({
@@ -185,7 +185,8 @@ export function BookingWidget({
         {hasStaff ? (
           <fieldset>
             <legend className={stepTitle}>2. Choose your {staffNoun}</legend>
-            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {/* One per row on a phone: two columns left ~70px for the text, which cut every label short. */}
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               {[{ id: "", name: `Any ${staffNoun}`, role: "Earliest time" }, ...config.staff].map((p) => {
                 const can = p.id === "" || does(p as (typeof config.staff)[number]);
                 return (
@@ -204,8 +205,8 @@ export function BookingWidget({
                       {p.id ? p.name.replace(/^Dr\.?\s*/, "").charAt(0) : "✦"}
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-[0.95rem] font-medium">{p.name}</span>
-                      <span className="block truncate text-[0.78rem] opacity-75">{can ? p.role : `No ${service.name.toLowerCase()}`}</span>
+                      <span className="block wrap-anywhere text-[0.95rem] font-medium">{p.name}</span>
+                      <span className="block wrap-anywhere text-[0.78rem] opacity-75">{can ? p.role : `No ${service.name.toLowerCase()}`}</span>
                     </span>
                   </button>
                 );

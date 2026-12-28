@@ -115,9 +115,9 @@ export function DemoAdmin({ slug }: { slug: string }) {
                 </div>
                 {h ? (
                   <div className="flex items-center gap-2">
-                    <Input aria-label={`${DAYS[i]} opens at`} type="time" className="w-[8.5rem]" value={h.open} onChange={(e) => setDay({ ...h, open: e.target.value })} />
+                    <Input aria-label={`${DAYS[i]} opens at`} type="time" className="w-[8.5rem] px-3" value={h.open} onChange={(e) => setDay({ ...h, open: e.target.value })} />
                     <span className="text-ink-3">to</span>
-                    <Input aria-label={`${DAYS[i]} closes at`} type="time" className="w-[8.5rem]" value={h.close} onChange={(e) => setDay({ ...h, close: e.target.value })} />
+                    <Input aria-label={`${DAYS[i]} closes at`} type="time" className="w-[8.5rem] px-3" value={h.close} onChange={(e) => setDay({ ...h, close: e.target.value })} />
                   </div>
                 ) : (
                   <span className="text-[0.9rem] text-ink-3">Closed</span>
