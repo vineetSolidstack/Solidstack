@@ -181,7 +181,7 @@ export function Receptionist({ slug, onClose }: { slug: string; onClose: () => v
           onChange={(e) => setDraft(e.target.value)}
           placeholder={listening ? "Listening…" : "Type what you'd say…"}
           autoComplete="off"
-          className="h-11 min-w-0 flex-1 rounded-full border border-[var(--d-line)] bg-[var(--d-bg)] px-4 text-[0.95rem] placeholder:text-[var(--d-muted)]"
+          className="h-11 min-w-0 flex-1 rounded-full border border-[var(--d-line)] bg-[var(--d-bg)] px-4 text-base placeholder:text-[var(--d-muted)]"
         />
         <button type="submit" aria-label="Send" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--d-accent)] text-[var(--d-accent-fg)]">
           <Send aria-hidden="true" className="h-4 w-4" />

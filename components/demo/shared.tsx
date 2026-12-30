@@ -109,10 +109,27 @@ export function DemoBar({ site }: { site: Site }) {
 
 /** The call panel, plus the always-reachable Book / Call controls. */
 export function CallLayer({ site }: { site: Site }) {
+  // Phones only: the bar steps aside while the booking section is on screen, so it doesn't cover
+  // the form the visitor is filling in. The form has its own link to call the receptionist.
+  const [booking, setBooking] = React.useState(false);
+  React.useEffect(() => {
+    const section = document.getElementById("book");
+    if (!section) return;
+    const io = new IntersectionObserver(([e]) => setBooking(e.isIntersecting));
+    io.observe(section);
+    return () => io.disconnect();
+  }, []);
+
   if (site.calling) return <Receptionist slug={site.slug} onClose={site.hangUp} />;
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-[var(--d-line)] bg-[var(--d-card)] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
+      <div
+        inert={booking}
+        className={cn(
+          "fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-[var(--d-line)] bg-[var(--d-card)] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 motion-reduce:transition-none sm:hidden",
+          booking ? "translate-y-full" : "translate-y-0",
+        )}
+      >
         <a href="#book" className="flex min-h-12 flex-1 items-center justify-center rounded-[var(--d-radius)] bg-[var(--d-accent)] font-semibold text-[var(--d-accent-fg)]">
           Book online
         </a>
